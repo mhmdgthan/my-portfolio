@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galeri Demo Website</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #121212;
+      color: #f0f0f0;
+    }
+
+    header {
+      background-color: #1e1e1e;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #333;
+    }
+
+    .back-button {
+      background: none;
+      border: none;
+      color: #f7c842;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .back-button:hover {
+      color: #ffd65a;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #f7c842;
+    }
+
+    .gallery-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .image-slide {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .image-slide:hover {
+      transform: scale(1.02);
+    }
+
+    .image-slide img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      font-size: 40px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 18px;
+      }
+
+      .back-button {
+        font-size: 20px;
+      }
+
+      .image-slide {
+        max-width: 90%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-container {
+        padding: 10px;
+      }
+
+      header {
+        padding: 15px;
+      }
+
+      .image-slide {
+        max-width: 100%;
+      }
+    }
+
+    .project-desc {
+      max-width: 800px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+      color: #ccc;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .project-desc p {
+      margin: 0 0 12px;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tech-badge {
+      background-color: #2a2a2a;
+      border: 1px solid #f7c842;
+      color: #f7c842;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <button class="back-button" onclick="goBack()">&#8592;</button>
+  <h1>SPP Pro System</h1>
+</header>
+
+<div class="project-desc">
+  <p>An advanced version of SPP System with more complete features, including analytics dashboard, multi-class payment management, detailed financial reports, and more flexible system settings.</p>
+  <div class="tech-stack">
+    <span class="tech-badge">Laravel</span>
+    <span class="tech-badge">MySQL</span>
+    <span class="tech-badge">HTML</span>
+    <span class="tech-badge">CSS</span>
+    <span class="tech-badge">JavaScript</span>
+  </div>
+</div>
+
+<div class="gallery-container">
+  <div class="image-slide"><img src="../assets/images/projects/spp-pro-web/Screenshot (988).png" alt="Login Pro"></div>
+  <div class="image-slide"><img src="../assets/images/projects/spp-pro-web/Screenshot (989).png" alt="Dashboard Pro"></div>
+  <div class="image-slide"><img src="../assets/images/projects/spp-pro-web/Screenshot (990).png" alt="Payment Pro"></div>
+  <div class="image-slide"><img src="../assets/images/projects/spp-pro-web/Screenshot (991).png" alt="Reports Pro"></div>
+  <div class="image-slide"><img src="../assets/images/projects/spp-pro-web/Screenshot (992).png" alt="Analytics Pro"></div>
+  <div class="image-slide"><img src="../assets/images/projects/spp-pro-web/Screenshot (993).png" alt="Settings Pro"></div>
+</div>
+
+<div class="modal" id="modal">
+  <span class="modal-close" onclick="closeModal()">&times;</span>
+  <img id="modal-img" src="" alt="Preview">
+</div>
+
+<script>
+  function goBack() {
+    window.location.href = '../index.html?page=portfolio';
+  }
+
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modal-img');
+  const slides = document.querySelectorAll('.image-slide img');
+
+  slides.forEach(img => {
+    img.addEventListener('click', () => {
+      modalImg.src = img.src;
+      modal.classList.add('active');
+    });
+  });
+
+  function closeModal() {
+    modal.classList.remove('active');
+    modalImg.src = "";
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+</script>
+
+</body>
+</html>
